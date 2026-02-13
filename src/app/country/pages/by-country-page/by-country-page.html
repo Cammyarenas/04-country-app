@@ -1,0 +1,15 @@
+
+<html data-theme="sunset">
+<country-search-input
+  (value)="query.set($event)"
+  placeholder="Buscar por pais"
+  [initialValue]="query()"/>
+
+<!-- Exp de usuario, mientras carga, no se encontraron reslt, etc. -->
+  <country-list [countries]="countryResource.value() ?? []"
+  [errorMessage]="countryResource.error()"
+  [isEmpty]="countryResource.value()?.length === 0"
+  [isLoading]="countryResource.isLoading()"
+  />
+
+</html>

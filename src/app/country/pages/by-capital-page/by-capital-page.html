@@ -1,0 +1,26 @@
+
+<html data-theme="sunset">
+<country-search-input placeholder="Buscar por capital"
+  (value)="query.set($event)"
+  [debounceTime]="300"
+  [initialValue]="query()"
+/>
+
+<!-- country-list -->
+
+<!-- Error al buscar algo que no existe -> Si se busca un pais que no existe, regresa el "no se encontro.." -->
+ <!-- Ahora con CountryResource  -->
+<!-- @if ( countryResource.error() ){
+  <h3>{{ countryResource.error() }}</h3>
+ } @if( countryResource.hasValue() ) {
+  <country-list [countries]="countryResource.value()!" />
+ } -->
+
+<country-list [countries]="countryResource.value() ?? []"
+  [errorMessage]="countryResource.error()"
+  [isEmpty]="countryResource.value()?.length === 0"
+  [isLoading]="countryResource.isLoading()"
+  />
+
+
+</html>
